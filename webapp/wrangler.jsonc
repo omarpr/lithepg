@@ -1,0 +1,7 @@
+// Cloudflare Pages project for www.lithepg.app. Deploy with `npm run deploy`.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "lithepg-web",
+  "pages_build_output_dir": "./dist",
+  "compatibility_date": "2026-12-14"
+}

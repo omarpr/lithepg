@@ -10,7 +10,7 @@
 #   make release  — signed, notarized release: GitHub Release + Homebrew tap
 #                   (runs ./script/release_local.sh, which asks for confirmation)
 #   make web-test — build and check the promotional website
-#   make web-deploy — deploy the website to Fly.io
+#   make web-deploy — deploy the website to Cloudflare Pages
 
 APP := dist/LithePG.app
 RELEASE_LOCAL := ./script/release_local.sh

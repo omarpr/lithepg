@@ -66,4 +66,4 @@ environment variables and skip when their explicit test resources are absent.
 - `Tests/` — Swift Testing and environment-gated integration suites.
 - `script/` — package, release and focused test helpers.
 - `docs/` — architecture, security, release and historical design documents.
-- `webapp/` — promotional website and Fly.io deployment configuration.
+- `webapp/` — promotional website and Cloudflare Pages deployment configuration.

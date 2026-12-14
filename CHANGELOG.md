@@ -13,6 +13,7 @@ LithePG follows [Semantic Versioning](https://semver.org/). The `v1.0.0` tag mar
 - The website and README screenshot shows the current window, with the labeled toolbar and results controls.
 - The website is prerendered, so search engines and link previews get the full page text without running JavaScript. It has a clearer title and description, structured data for the app and its FAQ, a real 404 page, longer caching for bundled files and proper favicons.
 - The website copy is plainer and more specific, with a new FAQ section, and a light mode is available from the header (dark stays the default).
+- The website is hosted on Cloudflare Pages instead of a Fly.io Machine running nginx. The same security headers and cache rules carry over in `webapp/public/_headers`, and `make web-deploy` now deploys with Wrangler.
 
 ## [v1.0.13] — 2026-11-15
 

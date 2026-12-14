@@ -23,48 +23,36 @@ The generated static site is written to `webapp/dist/`. `npm run build` also ren
 (`scripts/prerender.mjs`), so `dist/index.html` carries the full page text for
 search engines and link previews. The browser then hydrates that markup.
 
-## Deploy to Fly.io
+## Deploy to Cloudflare Pages
 
-The multi-stage `Dockerfile` builds the Vite site and serves `dist/` through
-nginx on port 8080. Fly terminates HTTPS and the Machine may stop when idle.
+The site is static, so it is served from the `lithepg-web` Cloudflare Pages
+project. `wrangler.jsonc` names the project and the `dist/` output folder, and
+`public/_headers` sets the security headers and cache rules. Pages serves
+`404.html` for unknown paths.
 
-1. Install `flyctl`, sign in and choose a globally unique app name. The prepared
-   name is `lithepg-web`; if it is unavailable, change `app` in `fly.toml`.
-2. Create the Fly app without deploying, then deploy from this directory:
+1. Sign in once with `npx wrangler login`.
+2. Build and deploy to production from this directory:
 
    ```sh
    cd webapp
-   fly apps create lithepg-web
    npm run deploy
    ```
 
-   Always deploy through `npm run deploy`, which is `FLY_HA=false fly deploy`.
-   Fly has no fly.toml key for Machine count, but flyctl reads any flag from a
-   matching `FLY_` environment variable, so this pins the app to one Machine.
-   Without it Fly provisions two Machines for high availability, which this
-   static site does not need. The extra Machine only appears on the first deploy,
-   after a scale to zero, or when a process group with services is added, so a
-   routine redeploy is safe either way. If a second Machine ever shows up in
-   `fly status`, remove it with `fly scale count 1`.
+   This runs the build, then `wrangler pages deploy --branch main`. The first
+   deploy creates the project if it does not exist yet.
 
-3. Confirm the temporary site at `https://lithepg-web.fly.dev`.
-4. Add the purchased hostname and inspect Fly's exact DNS instructions:
+3. Check the site at `https://lithepg-web.pages.dev`. The `pages.dev` hosts send
+   `X-Robots-Tag: noindex`, so only the custom domain is indexed.
+4. In the Cloudflare dashboard, open Workers & Pages, then `lithepg-web`, then
+   Custom domains, and add `www.lithepg.app`. At the DNS provider, point `www` at
+   `lithepg-web.pages.dev` with a CNAME (and remove any A/AAAA records for `www`).
+5. The apex `lithepg.app` should redirect to `www`. With DNS at Cloudflare, add a
+   redirect rule for the zone. With DNS elsewhere, use the provider's domain
+   forwarding (permanent 301 to `https://www.lithepg.app`).
 
-   ```sh
-   fly certs add www.lithepg.app
-   fly certs setup www.lithepg.app
-   ```
-
-5. At the DNS provider, create the `www` CNAME Fly reports. Do not mix that CNAME
-   with A/AAAA records for the same `www` host.
-6. Check certificate issuance with `fly certs check www.lithepg.app`.
-
-The nginx config also redirects the apex `lithepg.app` host to `www`. To enable
-that redirect publicly, add the apex certificate and follow Fly's emitted DNS
-instructions.
-
-References: [Fly static website guide](https://fly.io/docs/languages-and-frameworks/static/)
-and [Fly custom-domain guide](https://fly.io/docs/networking/custom-domain/).
+References: [Pages direct upload](https://developers.cloudflare.com/pages/get-started/direct-upload/),
+[headers](https://developers.cloudflare.com/pages/configuration/headers/) and
+[custom domains](https://developers.cloudflare.com/pages/configuration/custom-domains/).
 
 ## Homebrew copy
 

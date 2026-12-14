@@ -5,8 +5,8 @@ export default defineConfig({
   plugins: [react()],
   build: {
     target: "es2022",
-    // Hashed bundles go to /static/ so nginx can cache them for a year, while
-    // the hand-named files in public/assets/ keep a short cache.
+    // Hashed bundles go to /static/ so public/_headers can cache them for a
+    // year, while the hand-named files in public/assets/ keep a short cache.
     assetsDir: "static",
   },
   ssr: {

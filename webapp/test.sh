@@ -27,6 +27,7 @@ required = [
     dist / "favicon.png",
     dist / "apple-touch-icon.png",
     dist / "theme-init.js",
+    dist / "_headers",
 ]
 for path in required:
     if not path.is_file() or path.stat().st_size == 0:
@@ -119,6 +120,12 @@ scripts = list((dist / "static").glob("*.js"))
 styles = list((dist / "static").glob("*.css"))
 if not scripts or not styles:
     raise SystemExit("Vite did not emit JavaScript and CSS assets")
+
+# Cloudflare Pages serves the security headers from _headers.
+headers = (dist / "_headers").read_text()
+for value in ("Content-Security-Policy:", "frame-ancestors 'none'", "X-Content-Type-Options: nosniff", "/static/*"):
+    if value not in headers:
+        raise SystemExit(f"_headers is missing: {value}")
 
 print("webapp checks passed")
 PY

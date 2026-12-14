@@ -155,7 +155,7 @@ make verify       # re-run the package checks on dist/LithePG.app
 make install      # rebuild, verify and install to /Applications
 make release      # signed, notarized release (see docs/RELEASING.md)
 make web-test     # build and check the website
-make web-deploy   # deploy the website to Fly.io
+make web-deploy   # deploy the website to Cloudflare Pages
 ```
 
 Prefer these targets. Most wrap a helper in `script/`, which you can run directly when you need flags the targets do not pass.
@@ -175,7 +175,7 @@ See [`CORE_TECHNOLOGIES.md`](CORE_TECHNOLOGIES.md) for what the app is built on 
 - `Sources/LithePGBench/`: `lithepg-bench` query latency benchmark (median, p95, min and max).
 - `Tests/`: Swift Testing suites; integration tests env-gated.
 - `script/`: package, release and focused test helpers.
-- `webapp/`: Vite + React promotional site and Fly.io deployment configuration for `www.lithepg.app`.
+- `webapp/`: Vite + React promotional site and Cloudflare Pages deployment configuration for `www.lithepg.app`.
 - `docs/`: architecture, tech stack, security and release documentation.
 
 ## Contributors
